@@ -481,7 +481,7 @@
   }
 
   .ledger-table tbody td[data-col="broker"]::before {
-    content: "With Lighthouse Cover";
+    content: attr(data-label);
     color: var(--sea);
   }
 }

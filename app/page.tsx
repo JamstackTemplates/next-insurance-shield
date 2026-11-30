@@ -8,7 +8,7 @@ import { LightListPreview } from '../components/home/light-list-preview';
 import { NumeralsBand } from '../components/home/numerals-band';
 import { OfficeFinder } from '../components/home/office-finder';
 import { InsurerHalyard } from '../components/insurer-halyard';
-import { business } from '../content/business';
+import { business, headline, introduction } from '../content/business';
 import { insurers } from '../content/insurers';
 import { absoluteUrl } from '../lib/paths';
 import { businessStructuredData, jsonLd } from '../lib/structured-data';
@@ -18,18 +18,19 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
+  const serviceArea = business.serviceArea.join(', ');
+
   return (
     <>
-      {/* 1. Hero: Portland Head at dusk with sweeping lantern beam */}
+      {/* 1. Hero: Lighthouse scene with sweeping lantern beam */}
       <Hero>
-        <Hero.Coordinate>{business.coordinates} · Portland, ME</Hero.Coordinate>
-        <Hero.Heading>
-          Cover that fits. A broker who picks up when it doesn&apos;t go to plan.
-        </Hero.Heading>
-        <Hero.Introduction>
-          We compare a panel of insurers for your home, car, boat or business, explain the small
-          print in plain English, and stay on your side of the table when you claim.
-        </Hero.Introduction>
+        {business.address && (
+          <Hero.Coordinate>
+            {[business.coordinates, business.address.locality].filter(Boolean).join(' · ')}
+          </Hero.Coordinate>
+        )}
+        <Hero.Heading>{headline}</Hero.Heading>
+        <Hero.Introduction>{introduction}</Hero.Introduction>
         <Hero.Actions>
           <Hero.PrimaryAction href="/contact/">Ask for a cover review</Hero.PrimaryAction>
           <Hero.SecondaryAction href="/claims/">
@@ -51,7 +52,7 @@ export default function HomePage() {
           <NumeralsBand.Stat
             figure="1"
             label="named broker for every client"
-            detail="The same Portland desk handles your questions, endorsements and renewals."
+            detail="The same broker handles your questions, endorsements and renewals."
           />
           <NumeralsBand.Divider />
           <NumeralsBand.Stat
@@ -106,13 +107,14 @@ export default function HomePage() {
         </InsurerHalyard.Introduction>
       </InsurerHalyard>
 
-      {/* 7. Find the office — tide-table hours and Custom House Wharf chart plate */}
+      {/* 7. Office details and tide-table hours */}
       <OfficeFinder>
-        <OfficeFinder.Eyebrow>Portland waterfront office</OfficeFinder.Eyebrow>
-        <OfficeFinder.Heading>Drop by Custom House Wharf or call the desk</OfficeFinder.Heading>
+        <OfficeFinder.Eyebrow>{business.address ? 'Office details' : 'Contact details'}</OfficeFinder.Eyebrow>
+        <OfficeFinder.Heading>
+          {business.address ? 'Visit our office' : 'Talk with a broker'}
+        </OfficeFinder.Heading>
         <OfficeFinder.Introduction>
-          Bring your renewal paperwork or give us a ring. We work with households, boat owners and
-          small businesses across Greater Portland and southern Maine.
+          We work with households, boat owners and small businesses{serviceArea && ` across ${serviceArea}`}.
         </OfficeFinder.Introduction>
       </OfficeFinder>
 

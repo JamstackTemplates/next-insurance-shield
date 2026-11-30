@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { broker, validateBrokerData } from '../content/broker.ts';
-import { business, validateBusinessData } from '../content/business.ts';
+import { business, headline, introduction, validateBusinessData } from '../content/business.ts';
 import { claims, validateClaimsData } from '../content/claims.ts';
 import {
   coverCharacteristic,
@@ -33,10 +33,11 @@ test('business content has actionable required fields and valid hours', () => {
     () => validateBusinessData({ ...business, email: 'not-an-email' }),
     /business\.email/,
   );
-  assert.throws(
-    () => validateBusinessData({ ...business, serviceArea: [] }),
-    /business\.serviceArea/,
-  );
+  assert.ok(headline.trim());
+  assert.ok(introduction.trim());
+  assert.doesNotThrow(() => validateBusinessData({
+    ...business, phone: '', phoneHref: '', address: null, serviceArea: [], hours: [],
+  }));
 });
 
 test('Light List cover data passes validation and reports item-specific failures', () => {
@@ -166,12 +167,25 @@ test('structured data is InsuranceAgency derived from content/business.ts and es
   const schema = businessStructuredData();
   assert.equal(schema['@type'], 'InsuranceAgency');
   assert.equal(schema.name, business.name);
-  assert.equal(schema.telephone, business.phone);
+  assert.equal(schema.description, business.description);
   assert.equal(schema.email, business.email);
-  assert.equal(schema.address.addressLocality, 'Portland');
-  assert.equal(schema.address.addressRegion, 'ME');
-  assert.equal(schema.openingHoursSpecification.length, 6);
-  assert.ok(schema.areaServed.length >= 4);
+  assert.equal(schema.telephone, business.phone || undefined);
+  assert.deepEqual(schema.address, business.address ? {
+    '@type': 'PostalAddress',
+    streetAddress: business.address.streetAddress,
+    addressLocality: business.address.addressLocality,
+    ...(business.address.addressRegion ? { addressRegion: business.address.addressRegion } : {}),
+    ...(business.address.postalCode ? { postalCode: business.address.postalCode } : {}),
+    addressCountry: business.address.addressCountry,
+  } : undefined);
+  assert.deepEqual(schema.areaServed?.map(area => area.name), business.serviceArea.length ? business.serviceArea : undefined);
+  const openDays = business.hours.filter(day => day.opens && day.closes);
+  assert.deepEqual(schema.openingHoursSpecification, openDays.length ? openDays.map(day => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: `https://schema.org/${day.day}`,
+    opens: day.opens,
+    closes: day.closes,
+  })) : undefined);
 
   const dangerous = { name: '</script><script>alert(1)</script>', text: '< & >' };
   const encoded = jsonLd(dangerous);
@@ -202,7 +216,7 @@ test('copy guardrails: no prices, no coverage/claim guarantees, required Contact
     /Cover starts only when an insurer confirms it in writing/,
   );
   assert.match(business.enquiries.sensitiveCaution, /policy numbers/i);
-  assert.match(business.enquiries.sensitiveCaution, /Social Security numbers/i);
-  assert.match(business.legal.sampleNotice, /Sample website for the Jamstacks gallery/);
+  assert.match(business.enquiries.sensitiveCaution, /government ID numbers/i);
+  if (business.legal.sampleNotice) assert.match(business.legal.sampleNotice, /Sample website for the Jamstacks gallery/);
   assert.match(business.legal.wordingNotice, /your policy wording governs/);
 });

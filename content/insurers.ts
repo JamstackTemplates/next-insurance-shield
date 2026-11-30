@@ -19,7 +19,7 @@ export interface Insurer {
 }
 
 /**
- * Fictitious panel of insurers compared by Lighthouse Cover Insurance.
+ * Fictitious panel of insurers compared by the example brokerage.
  * Lines placed with each insurer are derived from content/cover.ts rather than duplicated here.
  */
 export const insurers: readonly Insurer[] = [

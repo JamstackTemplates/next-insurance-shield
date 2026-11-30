@@ -23,8 +23,7 @@ components. Put headings, calls to action, labels and captions in page order. Ba
 own the semantic markup, Tailwind styles, accessibility and behavior. Keep typed data in `content/`
 for values the site reads programmatically, including contact details and structured collections.
 Document fields and validate IDs, required
-fields, prices, availability and references with item-specific failures. Rename in content and
-site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
+fields, prices, availability and references with item-specific failures. Set the name, description and time zone in site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
 jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
 illustrations and palette rather than adding unrelated assets.
 
@@ -75,7 +74,9 @@ starter as a final design. Remove `plan/` and `.claude/skills/` before publishin
 
 ## File ownership (Lighthouse Cover Insurance)
 
-- `content/business.ts`: Business name, email, phone, address, service area, 7-day `hours`, Contact notices and legal disclaimers.
+- `content/business.ts`: Reviewed setup literals for the hero headline and introduction, public email and phone, service area, postal address and weekly opening schedule. It also holds Contact notices and footer disclaimers.
+- `site.config.json`: Business name, search description and time zone.
+- `jamstacks/setup.json`: Portal form, literal bindings and conditional copy replacements. Refresh reviewed hashes after editing any reviewed file.
 - `content/cover.ts`: The Light List (`coverTypes`, 10 personal/business lines, `featured`, `available`, panel `insurers`, derived characteristics).
 - `content/insurers.ts`: Panel insurers (`insurers`) and unique maritime signal flags; lines per insurer are derived from `content/cover.ts`.
 - `content/claims.ts`: Urgent emergency strip, 6-step buoyed claims course, checklist and claims FAQs.
@@ -85,3 +86,13 @@ starter as a final design. Remove `plan/` and `.claude/skills/` before publishin
 - `components/home/*`, `components/cover/*`, `components/claims/*`, `components/broker/*`, `components/tide-table-hours.tsx`, `components/insurer-halyard.tsx`, `components/closing-band.tsx`: Backing presentation and browser interaction components.
 - `lib/structured-data.ts`: `InsuranceAgency` JSON-LD derived from `content/business.ts`.
 - `app/tailwind.input.css`: Light, automatic-dark and explicit-dark tokens, chart textures, responsive ledger rules, animations and print styles.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

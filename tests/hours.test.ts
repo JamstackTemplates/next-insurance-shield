@@ -5,6 +5,7 @@ import {
   currentDayInTimeZone,
   DAYS,
   openingLabel,
+  parseOpeningHours,
   validateHours,
   type OpeningHours,
 } from '../lib/hours.ts';
@@ -14,8 +15,9 @@ const sampleHours: OpeningHours[] = DAYS.map(day =>
 );
 const atSample = (date: string, zone = 'America/New_York') =>
   openingLabel(sampleHours, zone, new Date(date));
+const weekendHours = parseOpeningHours('Mo-Th 08:30–17:30; Fr 08:30–16:00; Sa 09:00–12:00');
 const atOffice = (date: string, zone = 'America/New_York') =>
-  openingLabel(business.hours, zone, new Date(date));
+  openingLabel(weekendHours, zone, new Date(date));
 
 test('opening inclusive, closing exclusive; business zone wins over visitor zone', () => {
   assert.equal(atSample('2026-11-17T13:59:00Z'), 'Closed · opens today at 09:00');
@@ -24,7 +26,7 @@ test('opening inclusive, closing exclusive; business zone wins over visitor zone
   assert.equal(atSample('2026-11-17T14:00:00Z', 'Asia/Tokyo'), 'Closed · opens Wednesday at 09:00');
 });
 
-test('Lighthouse Cover hours: Friday 16:00 closed, Saturday 11:59 open / 12:00 closed, Sunday closed', () => {
+test('Split weekly schedule: Friday 16:00 closed, Saturday 11:59 open / 12:00 closed, Sunday closed', () => {
   // Friday 2026-11-20 in EST (UTC-5): 15:59 = 20:59Z, 16:00 = 21:00Z
   assert.equal(atOffice('2026-11-20T20:59:00Z'), 'Open now · until 16:00');
   assert.equal(atOffice('2026-11-20T21:00:00Z'), 'Closed · opens Saturday at 09:00');
@@ -37,7 +39,7 @@ test('Lighthouse Cover hours: Friday 16:00 closed, Saturday 11:59 open / 12:00 c
   assert.equal(atOffice('2026-11-22T15:00:00Z'), 'Closed · opens Monday at 08:30');
 });
 
-test('Lighthouse Cover hours remain accurate across March and November DST changes in America/New_York', () => {
+test('Split weekly schedule remains accurate across March and November DST changes in America/New_York', () => {
   // March 2026: DST springs forward Sunday 2026-03-08 02:00 EST -> 03:00 EDT (UTC-4)
   // Saturday 2026-03-07 (still EST, UTC-5): 11:59 = 16:59Z, 12:00 = 17:00Z
   assert.equal(atOffice('2026-03-07T16:59:00Z'), 'Open now · until 12:00');
@@ -75,7 +77,9 @@ test('missing/invalid zones stay neutral and DST boundaries preserve local times
 });
 
 test('invalid/incomplete/overnight intervals name the weekday to fix', () => {
-  assert.doesNotThrow(() => validateHours(business.hours));
+  if (business.hours.length) assert.doesNotThrow(() => validateHours(business.hours));
+  assert.deepEqual(parseOpeningHours(''), []);
+  assert.throws(() => parseOpeningHours('Tu 09:00–17:00; Mo-We 09:00–17:00'), /Tuesday/);
   for (const opens of ['24:00', '9:00', '18:00']) {
     assert.throws(
       () => validateHours(sampleHours.map(x => (x.day === 'Tuesday' ? { ...x, opens } : x))),

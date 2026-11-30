@@ -22,7 +22,7 @@ export interface ClaimFaq {
 
 export const claims = {
   urgentNotice:
-    'In an emergency call 911. For urgent repairs out of hours, call the 24-hour claims line printed on your policy documents, then let us know.',
+    'In an emergency call your local emergency number. For urgent repairs out of hours, call the 24-hour claims line printed on your policy documents, then let us know.',
   steps: [
     {
       id: 'make-safe',

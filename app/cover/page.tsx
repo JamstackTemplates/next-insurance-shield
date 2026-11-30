@@ -3,12 +3,13 @@ import { ClosingBand } from '../../components/closing-band';
 import { SpecialistNote } from '../../components/cover/cover-notes';
 import { LightListExplorer } from '../../components/cover/light-list-explorer';
 import { PageHead } from '../../components/page-head';
+import { business } from '../../content/business';
 import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Cover — The Light List',
   description:
-    'Every personal and business insurance line Lighthouse Cover Insurance places in Portland and southern Maine, with typical coverage, exclusions to watch for and panel insurers.',
+    `Browse the personal and business cover that ${business.name} places, with typical coverage, exclusions to watch for and panel insurers.`,
   alternates: { canonical: absoluteUrl('/cover/') },
 };
 

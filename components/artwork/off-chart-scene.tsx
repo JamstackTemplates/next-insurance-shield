@@ -73,7 +73,7 @@ export function OffChartScene({ className = 'w-full h-auto' }: { className?: str
       {/* Mono chart stamps */}
       <g fontFamily="var(--font-mono)" fontSize="10" fill="var(--muted)" letterSpacing="1">
         <text x="24" y="32">SOUNDINGS UNKNOWN · OFF THE CHART</text>
-        <text x="546" y="254">43°??′N · 70°??′W</text>
+        <text x="546" y="254">UNKNOWN BEARING</text>
       </g>
     </svg>
   );

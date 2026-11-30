@@ -1,0 +1,527 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Website title",
+        "maxLength": 100
+      },
+      "description": {
+        "type": "string",
+        "title": "Search description",
+        "maxLength": 300,
+        "description": "Used in search and link previews.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 500,
+        "description": "Introduce your brokerage in your own words.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        }
+      },
+      "serviceArea": {
+        "type": "string",
+        "title": "Service area",
+        "maxLength": 150,
+        "description": "List the places you serve, separated by commas."
+      },
+      "address": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Physical address",
+        "description": "Shown on the public website and used for Google Maps.",
+        "additionalProperties": false,
+        "properties": {
+          "streetAddress": {
+            "type": "string",
+            "title": "Street address",
+            "maxLength": 150,
+            "ui": {
+              "autocomplete": "street-address"
+            }
+          },
+          "addressLocality": {
+            "type": "string",
+            "title": "Town or city",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level2"
+            }
+          },
+          "addressRegion": {
+            "type": "string",
+            "title": "Region",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level1"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "Postcode",
+            "maxLength": 30,
+            "ui": {
+              "autocomplete": "postal-code"
+            }
+          },
+          "addressCountry": {
+            "type": "string",
+            "title": "Country code",
+            "maxLength": 2,
+            "format": "country-code",
+            "ui": {
+              "autocomplete": "country",
+              "placeholder": "US"
+            }
+          }
+        },
+        "required": [
+          "streetAddress",
+          "addressLocality",
+          "addressCountry"
+        ]
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Opening hours",
+        "description": "Use 24-hour times such as 09:00–17:00. Leave a day blank if you’re closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          }
+        }
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      }
+    }
+  },
+  "files": {
+    "app/claims/page.tsx": "8d71c71fba10a3c4bc28cc69b3937a4d725163b98243d16c4fd69eb39874bf87",
+    "app/not-found.tsx": "fcd7fe54fcb75148bfedbf0af9ba0ca31b559588e18e05c08963a66e3860c932",
+    "app/why-a-broker/page.tsx": "55cdf36974468fe266bfeeaaeb4cc40bb558c28b1f53510f0d2bcc167798316a",
+    "components/artwork/hero-scene.tsx": "4ae700a5c285feffdf89365e01ac217c662904ad435917deffd4cb68f242c894",
+    "components/artwork/nautical-motifs.tsx": "85baf838790b2bb211d067f2316796042421c183b0c6f372595fc17fc5a47dce",
+    "components/cover/light-list-explorer.tsx": "131cc81a6a5a0e74c46405588745b8464b2362d8a3789e51fec895012fd1bfbb",
+    "content/broker.ts": "3f07a1ed834eb8e0a0009cfa8be860b8f7b22d94dd6106ace8b6bb8e05b2e8d5",
+    "content/business.ts": "c8392ce6358585b90ea6781360f600ec0b21793acba779a81242b466d4e9926c",
+    "content/cover.ts": "4adb90dbcb45597ed2c092939cd3cf91ff8db9997db2643d142b5eba66524a36",
+    "site.config.json": "4eb575a4237fad7355b5b82f70857f5fce7c103d31dfd7f3cf082aeedc74fcdd"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"Cover that fits. A broker who picks up when it doesn't go to plan.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"We compare a panel of insurers for your home, car, boat or business, explain the small print in plain English, and stay on your side of the table when you claim.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"hello@lighthousecover.example\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"(207) 555-0142\"",
+      "format": "tsValue"
+    },
+    "serviceArea": {
+      "file": "content/business.ts",
+      "find": "\"Greater Portland, Cape Elizabeth, South Portland, Falmouth, the southern Maine coast\"",
+      "format": "tsValue"
+    },
+    "address": {
+      "file": "content/business.ts",
+      "find": "\"Custom House Wharf, Commercial Street\\nPortland\\nME\\n04101\\nUS\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "(?<street>[^\\n]+)\\n(?<city>[^\\n]+)\\n(?<region>[^\\n]*)\\n(?<postcode>[^\\n]*)\\n(?<country>[A-Z]{2})",
+        "fields": {
+          "streetAddress": "street",
+          "addressLocality": "city",
+          "addressRegion": "region",
+          "postalCode": "postcode",
+          "addressCountry": "country"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.streetAddress"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressLocality"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressRegion"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.postalCode"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressCountry"
+            ]
+          }
+        ],
+        "unlessEmpty": [
+          "address.streetAddress"
+        ]
+      }
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Mo-Th 08:30–17:30; Fr 08:30–16:00; Sa 09:00–12:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Mo-Th (?<weekday>[0-9]{2}:[0-9]{2}–[0-9]{2}:[0-9]{2}); Fr (?<friday>[0-9]{2}:[0-9]{2}–[0-9]{2}:[0-9]{2}); Sa (?<saturday>[0-9]{2}:[0-9]{2}–[0-9]{2}:[0-9]{2})",
+        "fields": {
+          "monday": "weekday",
+          "tuesday": "weekday",
+          "wednesday": "weekday",
+          "thursday": "weekday",
+          "friday": "friday",
+          "saturday": "saturday"
+        }
+      },
+      "project": {
+        "separator": "; ",
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ]
+      }
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    }
+  },
+  "textReplacements": [
+    {
+      "file": "content/business.ts",
+      "find": "\"43°39′N 70°15′W\"",
+      "whenChanged": [
+        "address"
+      ],
+      "replace": "",
+      "format": "tsValue"
+    },
+    {
+      "file": "content/business.ts",
+      "find": "\"Sample website for the Jamstacks gallery. The example business and its insurers are fictitious.\"",
+      "whenChanged": [
+        "name",
+        "email"
+      ],
+      "replace": "",
+      "format": "tsValue"
+    },
+    {
+      "file": "app/claims/page.tsx",
+      "find": "your Portland broker",
+      "whenChanged": [
+        "address"
+      ],
+      "replace": "your broker"
+    },
+    {
+      "file": "app/claims/page.tsx",
+      "find": "our Portland desk",
+      "whenChanged": [
+        "address"
+      ],
+      "replace": "our team"
+    },
+    {
+      "file": "app/not-found.tsx",
+      "find": "the Portland harbour front",
+      "whenChanged": [
+        "address"
+      ],
+      "replace": "the homepage"
+    },
+    {
+      "file": "app/why-a-broker/page.tsx",
+      "find": "our Portland desk",
+      "whenChanged": [
+        "address"
+      ],
+      "replace": "our desk"
+    },
+    {
+      "file": "app/why-a-broker/page.tsx",
+      "find": "a Casco Bay mooring",
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "replace": "a coastal mooring"
+    },
+    {
+      "file": "components/cover/light-list-explorer.tsx",
+      "find": "our Portland desk",
+      "whenChanged": [
+        "address"
+      ],
+      "replace": "our team"
+    },
+    {
+      "file": "content/broker.ts",
+      "find": "A named broker in Portland who knows your file.",
+      "whenChanged": [
+        "address"
+      ],
+      "replace": "A named broker who knows your file."
+    },
+    {
+      "file": "content/broker.ts",
+      "find": "Grew up on Peaks Island; insures half the moorings she can see from her desk.",
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "replace": "Works with boat owners on cover for their vessels and moorings."
+    },
+    {
+      "file": "content/cover.ts",
+      "find": "moorings in Casco Bay",
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "replace": "coastal moorings"
+    },
+    {
+      "file": "content/cover.ts",
+      "find": "Required in Maine for most employers with staff",
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "replace": "Requirements vary by jurisdiction"
+    },
+    {
+      "file": "components/artwork/hero-scene.tsx",
+      "find": "PORTLAND APPROACH · 072°M",
+      "whenChanged": [
+        "address"
+      ],
+      "replace": "HARBOUR APPROACH · 072°M"
+    },
+    {
+      "file": "components/artwork/hero-scene.tsx",
+      "find": "CHART 13292 · CASCO BAY",
+      "whenChanged": [
+        "address"
+      ],
+      "replace": "COASTAL CHART"
+    },
+    {
+      "file": "components/artwork/hero-scene.tsx",
+      "find": "43°37′N · 70°12′W",
+      "whenChanged": [
+        "address"
+      ],
+      "replace": "ILLUSTRATIVE CHART"
+    },
+    {
+      "file": "components/artwork/nautical-motifs.tsx",
+      "find": "COMMERCIAL ST</text>",
+      "whenChanged": [
+        "address"
+      ],
+      "replace": "WATERFRONT</text>"
+    },
+    {
+      "file": "components/artwork/nautical-motifs.tsx",
+      "find": "CUSTOM HOUSE WHARF</text>",
+      "whenChanged": [
+        "address"
+      ],
+      "replace": "HARBOUR BEACON</text>"
+    },
+    {
+      "file": "components/artwork/nautical-motifs.tsx",
+      "find": "28 · PORTLAND HARBOR",
+      "whenChanged": [
+        "address"
+      ],
+      "replace": "28 · HARBOUR CHART"
+    }
+  ]
+}

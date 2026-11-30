@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { business } from '../../content/business';
 import { broker } from '../../content/broker';
 import { coverById } from '../../content/cover';
 import { CoverIcon } from '../artwork/cover-icon';
@@ -25,7 +26,7 @@ function ComparisonLedgerSection({ children }: ContentProps) {
       >
         <table className="ledger-table text-left text-sm sm:text-[0.95rem]">
           <caption id="comparison-table-caption" className="sr-only">
-            Comparison between buying insurance direct and using Lighthouse Cover Insurance
+            Comparison between buying insurance direct and using {business.name}
           </caption>
           <thead>
             <tr className="border-b border-rule bg-paper/75 font-mono text-xs uppercase tracking-[0.11em]">
@@ -36,7 +37,7 @@ function ComparisonLedgerSection({ children }: ContentProps) {
                 Going direct
               </th>
               <th scope="col" className="w-[40%] border-l border-rule bg-beam-tint px-5 py-3.5 font-medium text-sea">
-                With Lighthouse Cover
+                With {business.name}
               </th>
             </tr>
           </thead>
@@ -57,6 +58,7 @@ function ComparisonLedgerSection({ children }: ContentProps) {
                 </td>
                 <td
                   data-col="broker"
+                  data-label={`With ${business.name}`}
                   className="border-b border-l border-rule/80 bg-beam-tint px-5 py-4 align-top font-medium text-ink"
                 >
                   {row.broker}

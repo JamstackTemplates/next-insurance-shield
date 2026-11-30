@@ -5,7 +5,7 @@ type Props = {
 };
 
 /**
- * Hero scene "Portland Head at dusk": rocky Maine headland, white lighthouse with red
+ * Lighthouse at dusk: rocky headland, white lighthouse with red
  * daymark band, red-roofed keeper's house, layered engraved sea, moored lobster boat,
  * channel buoy, gulls, sweeping conical beam and corner compass rose over a chart graticule.
  */
@@ -74,7 +74,7 @@ export function HeroScene({ className = 'w-full h-auto' }: Props) {
         {/* Subtle dusk horizon wash */}
         <rect x="6" y="290" width="808" height="72" fill="var(--shoal)" opacity="0.32" />
 
-        {/* Distant Casco Bay islands on the horizon */}
+        {/* Distant islands on the horizon */}
         <path
           d="M6 346 Q55 335 112 340 Q158 344 215 332 Q260 328 312 346 Z"
           fill="var(--shoal)"
@@ -145,7 +145,7 @@ export function HeroScene({ className = 'w-full h-auto' }: Props) {
           <text x="218" y="518" fontSize="9.5" letterSpacing="1.2">PORTLAND APPROACH · 072°M</text>
         </g>
 
-        {/* Rocky Maine granite headland */}
+        {/* Rocky granite headland */}
         <path
           d="M446 422 L470 374 L504 352 L532 340 L586 336 L662 342 L746 334 L814 344 V466 L760 456 L706 462 L636 452 L572 458 L508 442 Z"
           fill="var(--paper)"
@@ -255,7 +255,7 @@ export function HeroScene({ className = 'w-full h-auto' }: Props) {
           <line x1="655" y1="308" x2="655" y2="324" stroke="var(--ink)" strokeWidth="0.9" />
         </g>
 
-        {/* Portland Head Lighthouse */}
+        {/* Lighthouse */}
         <g>
           {/* Lantern halo */}
           <circle cx="548" cy="186" r="46" fill={`url(#${lanternGlowId})`} opacity="var(--beam-glow-opacity)" />
@@ -327,7 +327,7 @@ export function HeroScene({ className = 'w-full h-auto' }: Props) {
           <line x1="548" y1="142" x2="548" y2="151" stroke="var(--ink)" strokeWidth="1.7" strokeLinecap="round" />
         </g>
 
-        {/* Moored Maine lobster boat */}
+        {/* Moored lobster boat */}
         <g transform="translate(154 388)">
           {/* Hull */}
           <path

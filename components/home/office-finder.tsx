@@ -8,8 +8,7 @@ import { TideTableHours } from '../tide-table-hours';
 type ContentProps = { children: ReactNode };
 
 function OfficeFinderSection({ children }: ContentProps) {
-  const telHref = `tel:${business.phone.replace(/[^\d+]/g, '')}`;
-  const directions = mapDirectionsUrl(business.address.formatted);
+  const { address, coordinates, email, hours, phone, phoneHref } = business;
 
   return (
     <section
@@ -19,57 +18,51 @@ function OfficeFinderSection({ children }: ContentProps) {
       <div className="wrap">
         <div className="max-w-2xl">{children}</div>
 
-        <div className="mt-8 grid items-stretch gap-8 lg:grid-cols-12">
-          {/* Left: Tide-table hours frame */}
-          <div className="lg:col-span-6">
-            <TideTableHours hours={business.hours} className="h-full" />
-          </div>
+        <div className={`mt-8 grid items-stretch gap-8 ${hours.length ? 'lg:grid-cols-2' : 'max-w-2xl'}`}>
+          {hours.length > 0 && <TideTableHours hours={hours} className="h-full" />}
 
-          {/* Right: Charted Portland office plate with harbour inset */}
-          <div className="chart-plate flex flex-col justify-between p-5 sm:p-7 lg:col-span-6">
-            <div>
-              <div className="flex items-center justify-between gap-3 border-b border-rule/70 pb-3 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-muted">
-                <span>Waterfront desk</span>
-                <span className="text-sea">{business.coordinates}</span>
-              </div>
-
-              <div className="mt-4">
-                <HarbourInset className="h-auto w-full" />
-              </div>
-
-              <address className="mt-5 not-italic">
-                <p className="font-display text-xl text-ink">{business.address.landmark}</p>
-                <p className="mt-1 text-muted">
-                  {business.address.street}, {business.address.city}, {business.address.region}{' '}
-                  {business.address.postalCode}
-                </p>
-                <p className="mt-2.5 text-sm text-muted">
-                  Serving {business.serviceArea.join(', ')}.
-                </p>
-              </address>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-rule/70 pt-5">
+          <div className="chart-plate flex flex-col justify-between p-5 sm:p-7">
+            {address && (
               <div>
+                <div className="flex items-center justify-between gap-3 border-b border-rule/70 pb-3 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-muted">
+                  <span>Office location</span>
+                  <span className="text-sea">{coordinates || address.locality}</span>
+                </div>
+
+                <div className="mt-4">
+                  <HarbourInset className="h-auto w-full" />
+                </div>
+
+                <address className="mt-5 not-italic">
+                  <p className="font-display text-xl text-ink">{address.streetAddress}</p>
+                  <p className="mt-1 text-muted">{address.cityLine}, {address.addressCountry}</p>
+                </address>
+              </div>
+            )}
+
+            <div className={`flex flex-wrap items-center justify-between gap-4 ${address ? 'mt-6 border-t border-rule/70 pt-5' : ''}`}>
+              <div className="min-w-0">
                 <p className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted">
-                  Direct desk line
+                  {phone ? 'Direct desk line' : 'Email'}
                 </p>
-                <a href={telHref} className="font-mono text-base font-medium text-ink hover:text-sea">
-                  {business.phone}
+                <a href={phone ? phoneHref : `mailto:${email}`} className="font-mono text-base font-medium wrap-anywhere text-ink hover:text-sea">
+                  {phone || email}
                 </a>
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href={directions}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="button button-quiet text-sm"
-                >
-                  Get directions <span aria-hidden="true">↗</span>
-                </a>
+                {address && (
+                  <a
+                    href={mapDirectionsUrl(address.formatted)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="button button-quiet text-sm"
+                  >
+                    Get directions <span aria-hidden="true">↗</span>
+                  </a>
+                )}
                 <SiteLink href="/contact/" className="text-link text-sm">
-                  Map &amp; enquiry form
+                  {address ? 'Map & enquiry details' : 'Contact us'}
                 </SiteLink>
               </div>
             </div>

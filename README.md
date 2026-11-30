@@ -37,12 +37,12 @@ Edit page-specific copy directly in the route file, and edit shared/structured c
 
 | File | Owns | Common owner edits |
 | --- | --- | --- |
-| `content/business.ts` | Business name, tagline, email, phone, address, service area, 7-day `hours`, Contact guidance and legal lines | Phone number, office hours, service area, email |
+| `content/business.ts` | Homepage headline and introduction, email, phone, address, service area, opening schedule, Contact guidance and legal lines | Edit the public contact and office literals |
 | `content/cover.ts` | The Light List (`coverTypes`): `id`, `listNo`, `name`, `audience`, `summary`, `covers`, `watchFor`, `goodFor`, `placement`, `insurers`, `featured`, `available` | Toggle `available: false` to mark *"Not currently placing — ask us"*, update `insurers`, change the 5 `featured` entries, or add a new line |
 | `content/insurers.ts` | Fictitious panel insurers (`id`, `name`, unique signal `flag`). Lines written by each insurer are derived automatically from `content/cover.ts` | Add/rename panel carriers (ensure each is referenced by at least one cover type) |
 | `content/claims.ts` | Ordered 6-step claims course, "What to gather" checklist, urgent notice and claims FAQs | Update emergency guidance, checklist items or FAQs |
 | `content/broker.ts` | Direct-vs-broker comparison rows, compensation copy and keepers' log `team` list (`specialties` validated against `content/cover.ts`) | Update team members, roles and specialties |
-| `app/page.tsx` | Home page headings, introductions and calls to action | Edit Home copy directly as JSX children of section components |
+| `app/page.tsx` | Home page sections and calls to action | Edit the hero in `content/business.ts` and other Home copy as JSX children |
 | `app/cover/page.tsx` | Cover page head, specialist-market note and closing copy | Edit Cover page prose |
 | `app/claims/page.tsx` | Claims page head, "What we do for you" prose and closing CTA | Edit Claims page prose |
 | `app/why-a-broker/page.tsx` | Why-a-broker page head, commission footnote and "When going direct is fine" note | Edit explainer prose |
@@ -82,7 +82,7 @@ All fonts are self-hosted via Fontsource packages (no external font CDN requests
 | `PAGES_BASE_URL` | Actual Pages origin and path; takes precedence for canonical URLs |
 | `JAMSTACKS_ALLOW_LOCAL_CDN` | Explicit localhost-only testing opt-in; disallowed in Actions |
 
-The real `<jamstacks-support-form>` host and one `{cdn}/sites/{siteId}/embed.js` bootstrap render **only** on `/contact/` when configured, with `hello@lighthousecover.example` always visible alongside. Navigation to and from `/contact/` uses full-document loads via `SiteLink`.
+The real `<jamstacks-support-form>` host and one `{cdn}/sites/{siteId}/embed.js` bootstrap render **only** on `/contact/` when configured, with the public email from `content/business.ts` always visible alongside. Navigation to and from `/contact/` uses full-document loads via `SiteLink`.
 
 ## Project-path build verification
 
@@ -94,6 +94,8 @@ npm start -- --base /preview --port 3000
 ```
 
 ## Gallery publishing assets
+
+The Jamstacks setup form rewrites the name, search description and time zone in `site.config.json`, and the hero and contact details in `content/business.ts`. The postal address literal keeps street, city, region, postcode and country on separate lines. Leave a blank line for an omitted region or postcode. The opening schedule uses entries such as `Mo-Th 08:30–17:30; Fr 08:30–16:00`. Excluding a day marks it closed. An empty schedule hides the hours sections.
 
 `jamstacks/` holds optional gallery-only metadata and screenshots (`jamstacks/config.json`, `jamstacks/home-light.jpg`, `jamstacks/home-dark.jpg`, `jamstacks/screenshots.json`). Ordinary customer builds, tests and GitHub Pages workflows never import or read it, and customers can delete `jamstacks/` safely. Run its check separately with:
 

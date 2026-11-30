@@ -33,7 +33,7 @@ export interface CoverType {
 }
 
 /**
- * The Light List — every cover type placed by Lighthouse Cover Insurance.
+ * The Light List — every cover type placed by the example brokerage.
  * Owner edits most often: insurers, featured, available, or adding a new cover type.
  * Never publish premiums or starting price figures: rates depend on the risk.
  */

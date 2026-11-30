@@ -15,7 +15,7 @@ import { site } from '../lib/site';
 import './tailwind.input.css';
 
 const ogImage = asset('/og.png');
-const description = site.description || business.introduction;
+const description = site.description || business.description;
 
 export const metadata: Metadata = {
   title: { default: business.name, template: `%s — ${business.name}` },
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     siteName: business.name,
     title: business.name,
     description,
-    images: [{ url: ogImage, width: 1200, height: 630, alt: `${business.name} — Independent broker, Portland, Maine` }],
+    images: [{ url: ogImage, width: 1200, height: 630, alt: `${business.name} — Independent insurance broker` }],
   },
   twitter: {
     card: 'summary_large_image',

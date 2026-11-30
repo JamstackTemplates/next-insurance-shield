@@ -45,7 +45,7 @@ function Coordinate({ children }: ContentProps) {
 
 function Heading({ children }: ContentProps) {
   return (
-    <h1 className="mt-2.5 font-display text-[clamp(2.2rem,5.1vw,4.5rem)] leading-[1.03] tracking-[-0.02em] text-ink sm:mt-4">
+    <h1 className="mt-2.5 font-display text-[clamp(2.2rem,5.1vw,4.5rem)] leading-[1.03] wrap-anywhere tracking-[-0.02em] text-ink sm:mt-4">
       {children}
     </h1>
   );
@@ -53,7 +53,7 @@ function Heading({ children }: ContentProps) {
 
 function Introduction({ children }: ContentProps) {
   return (
-    <p className="mt-3.5 max-w-xl text-[0.98rem] leading-relaxed text-muted sm:mt-5 sm:text-[1.1rem]">
+    <p className="mt-3.5 max-w-xl whitespace-pre-line wrap-anywhere text-[0.98rem] leading-relaxed text-muted sm:mt-5 sm:text-[1.1rem]">
       {children}
     </p>
   );

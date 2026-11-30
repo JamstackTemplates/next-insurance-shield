@@ -10,7 +10,7 @@ type Props = {
  * The signature Beacon Shield crest: a pointed heraldic shield split by red and white
  * daymark bands with a lighthouse rising through it and a lit lantern beacon.
  */
-export function BeaconShield({ className = 'h-10 w-10', decorative = true, label = 'Lighthouse Cover crest' }: Props) {
+export function BeaconShield({ className = 'h-10 w-10', decorative = true, label = 'Lighthouse and shield crest' }: Props) {
   const uid = useId().replace(/:/g, '');
   const clipId = `beacon-shield-clip-${uid}`;
   const hatchId = `beacon-shield-hatch-${uid}`;

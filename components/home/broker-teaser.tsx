@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { business } from '../../content/business';
 import { broker } from '../../content/broker';
 import { TwoRoutesChart } from '../artwork/two-routes-chart';
 import { SiteLink } from '../site-link';
@@ -24,7 +25,7 @@ function BrokerTeaserSection({ children }: ContentProps) {
             <div className="grid grid-cols-2 border-b border-rule bg-paper/70 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted">
               <div className="px-4 py-2.5">Going direct</div>
               <div className="border-l border-rule bg-beam-tint px-4 py-2.5 text-sea">
-                With Lighthouse Cover
+                With {business.name}
               </div>
             </div>
             <div className="divide-y divide-rule/80">

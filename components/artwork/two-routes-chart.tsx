@@ -71,7 +71,7 @@ export function TwoRoutesChart({ className = 'w-full h-auto' }: Props) {
         </text>
       </g>
 
-      {/* ─── Lower route: With Lighthouse Cover (6 harbours + beacon) ───────── */}
+      {/* ─── Lower route: With a broker (6 harbours + beacon) ───────── */}
       {/* Beam wash from the lighthouse marking the safe channel */}
       <polygon points="366,184 150,236 582,236" fill="var(--beam)" opacity="0.22" />
 

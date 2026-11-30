@@ -6,35 +6,38 @@ import { site } from './site.ts';
 export function businessStructuredData() {
   const url = absoluteUrl('/');
   const image = site.url ? `${site.url}/og.png` : undefined;
+  const { name, description, email, phone, address, serviceArea, hours } = business;
+  const openingHoursSpecification = hours
+    .filter(entry => entry.opens && entry.closes)
+    .map(entry => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: `https://schema.org/${entry.day}`,
+      opens: entry.opens,
+      closes: entry.closes,
+    }));
   return {
     '@context': 'https://schema.org',
     '@type': 'InsuranceAgency',
-    name: business.name,
-    description: business.introduction,
-    email: business.email,
-    telephone: business.phone,
+    name,
+    description,
+    email,
+    ...(phone ? { telephone: phone } : {}),
     ...(url ? { url } : {}),
     ...(image ? { image } : {}),
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: `${business.address.landmark}, ${business.address.street}`,
-      addressLocality: business.address.city,
-      addressRegion: business.address.region,
-      postalCode: business.address.postalCode,
-      addressCountry: business.address.country,
-    },
-    areaServed: business.serviceArea.map(name => ({
-      '@type': 'AdministrativeArea',
-      name,
-    })),
-    openingHoursSpecification: business.hours
-      .filter(entry => entry.opens && entry.closes)
-      .map(entry => ({
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: `https://schema.org/${entry.day}`,
-        opens: entry.opens,
-        closes: entry.closes,
-      })),
+    ...(address ? {
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: address.streetAddress,
+        addressLocality: address.addressLocality,
+        ...(address.addressRegion ? { addressRegion: address.addressRegion } : {}),
+        ...(address.postalCode ? { postalCode: address.postalCode } : {}),
+        addressCountry: address.addressCountry,
+      },
+    } : {}),
+    ...(serviceArea.length ? {
+      areaServed: serviceArea.map(name => ({ '@type': 'AdministrativeArea', name })),
+    } : {}),
+    ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
   };
 }
 

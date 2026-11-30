@@ -18,14 +18,13 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const hosted = Boolean(site.jamstacksSite && site.jamstacksEmbedUrl);
-  const telHref = `tel:${business.phone.replace(/[^\d+]/g, '')}`;
-  const directions = mapDirectionsUrl(business.address.formatted);
+  const { address, coordinates, phone, phoneHref, serviceArea, hours } = business;
 
   return (
     <>
       <PageHead
-        eyebrow="Contact · Portland desk"
-        coordinate={business.coordinates}
+        eyebrow="Contact"
+        coordinate={address ? [coordinates, address.locality].filter(Boolean).join(' · ') : undefined}
         title={business.enquiries.title}
         before={<BeaconShield className="h-14 w-12" />}
       >
@@ -83,24 +82,26 @@ export default function ContactPage() {
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-sea">
                 Direct email enquiry
               </p>
-              <h2 className="mt-1.5 font-display text-2xl text-ink">Write to our Portland desk</h2>
+              <h2 className="mt-1.5 font-display text-2xl text-ink">Write to our brokers</h2>
               <p className="mt-2.5 text-sm leading-relaxed text-muted">
                 The online enquiry form is not connected on this preview. Email{' '}
                 <a className="text-link wrap-anywhere" href={`mailto:${business.email}`}>
                   {business.email}
-                </a>{' '}
-                or call{' '}
-                <a className="text-link" href={telHref}>
-                  {business.phone}
-                </a>{' '}
-                and one of our brokers will reply during office hours.
+                </a>
+                {phone && (
+                  <>
+                    {' or call '}
+                    <a className="text-link" href={phoneHref}>{phone}</a>
+                  </>
+                )}
+                {hours.length ? ' and one of our brokers will reply during office hours.' : '.'}
               </p>
             </div>
           )}
         </section>
 
-        {/* Right column: email, phone, address, tide-table hours + open badge, and Custom House Wharf map */}
-        <aside aria-label="Contact details and office location" className="space-y-6 lg:col-span-5">
+        {/* Right column: email, phone, address, tide-table hours + open badge, and map */}
+        <aside aria-label="Contact details" className="space-y-6 lg:col-span-5">
           <div className="chart-plate p-6">
             <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-sea">
               Direct desk details
@@ -119,53 +120,59 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="border-t border-rule/70 pt-4">
-                <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-muted">Phone</h2>
-                <p className="mt-1">
-                  <a className="font-mono text-lg font-medium text-ink hover:text-sea" href={telHref}>
-                    {business.phone}
-                  </a>
-                </p>
-              </div>
-
-              <div className="border-t border-rule/70 pt-4">
-                <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-muted">Address</h2>
-                <address className="mt-1 not-italic text-sm leading-relaxed text-ink">
-                  <p className="font-medium">{business.address.landmark}</p>
-                  <p className="text-muted">
-                    {business.address.street}, {business.address.city}, {business.address.region}{' '}
-                    {business.address.postalCode}
+              {phone && (
+                <div className="border-t border-rule/70 pt-4">
+                  <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-muted">Phone</h2>
+                  <p className="mt-1">
+                    <a className="font-mono text-lg font-medium text-ink hover:text-sea" href={phoneHref}>
+                      {phone}
+                    </a>
                   </p>
-                </address>
-                <p className="mt-2 text-xs text-muted">
-                  Serving {business.serviceArea.join(', ')}.
+                </div>
+              )}
+
+              {address && (
+                <div className="border-t border-rule/70 pt-4">
+                  <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-muted">Address</h2>
+                  <address className="mt-1 not-italic text-sm leading-relaxed text-ink">
+                    <p className="font-medium">{address.streetAddress}</p>
+                    <p className="text-muted">{address.cityLine}, {address.addressCountry}</p>
+                  </address>
+                  <p className="mt-3">
+                    <a
+                      href={mapDirectionsUrl(address.formatted)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-link inline-flex items-center gap-1 text-sm"
+                    >
+                      Get directions <span aria-hidden="true">↗</span>
+                    </a>
+                  </p>
+                </div>
+              )}
+
+              {serviceArea.length > 0 && (
+                <p className="border-t border-rule/70 pt-4 text-xs text-muted">
+                  Serving {serviceArea.join(', ')}.
                 </p>
-                <p className="mt-3">
-                  <a
-                    href={directions}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-link inline-flex items-center gap-1 text-sm"
-                  >
-                    Get directions <span aria-hidden="true">↗</span>
-                  </a>
-                </p>
+              )}
+            </div>
+          </div>
+
+          {hours.length > 0 && <TideTableHours hours={hours} />}
+
+          {address && (
+            <div className="chart-plate overflow-hidden">
+              <div className="flex items-center justify-between gap-2 border-b border-rule px-4 py-2.5 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted">
+                <span>Chart location</span>
+                <span className="text-sea">{address.locality}</span>
               </div>
+              <GoogleMap
+                address={address.formatted}
+                title={`Map showing ${business.name} at ${address.formatted}`}
+              />
             </div>
-          </div>
-
-          <TideTableHours hours={business.hours} />
-
-          <div className="chart-plate overflow-hidden">
-            <div className="flex items-center justify-between gap-2 border-b border-rule px-4 py-2.5 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted">
-              <span>Chart location</span>
-              <span className="text-sea">Custom House Wharf</span>
-            </div>
-            <GoogleMap
-              address={business.address.formatted}
-              title={`Map showing ${business.name} at ${business.address.formatted}`}
-            />
-          </div>
+          )}
         </aside>
       </div>
     </>

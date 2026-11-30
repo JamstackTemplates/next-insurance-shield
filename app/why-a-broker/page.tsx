@@ -8,12 +8,13 @@ import {
 import { ClosingBand } from '../../components/closing-band';
 import { InsurerHalyard } from '../../components/insurer-halyard';
 import { PageHead } from '../../components/page-head';
+import { business } from '../../content/business';
 import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Why a broker',
   description:
-    'What an independent insurance broker is, how it compares with buying direct, how Lighthouse Cover Insurance is paid and who you will speak with in Portland.',
+    `See how working with an independent broker compares with buying direct, how ${business.name} is paid and who you’ll speak with.`,
   alternates: { canonical: absoluteUrl('/why-a-broker/') },
 };
 
@@ -46,7 +47,7 @@ export default function WhyABrokerPage() {
       </PaymentNotice>
 
       <KeepersLog>
-        <KeepersLog.Eyebrow>Keepers&apos; log · Custom House Wharf</KeepersLog.Eyebrow>
+        <KeepersLog.Eyebrow>Keepers&apos; log{business.address && ` · ${business.address.locality}`}</KeepersLog.Eyebrow>
         <KeepersLog.Heading>Who you&apos;ll talk to</KeepersLog.Heading>
         <KeepersLog.Introduction>
           No call-centre script or ticket queue. Three people run our Portland desk and answer the

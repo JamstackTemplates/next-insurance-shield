@@ -9,7 +9,7 @@ import { TimeZoneNote } from './time-zone-note';
 /**
  * Tide-table framed weekly office hours.
  * Static/no-JS HTML shows the neutral full table with no highlighted row or live status;
- * in the browser, today's row in America/New_York is highlighted and refreshed every minute.
+ * in the browser, today's row in the website's time zone is highlighted and refreshed every minute.
  */
 export function TideTableHours({
   hours,

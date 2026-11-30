@@ -136,7 +136,7 @@ export function SoundingsMargin({ className = 'w-full h-full' }: { className?: s
   );
 }
 
-/** Framed harbour chart inset showing Custom House Wharf on Portland's Commercial Street. */
+/** Framed illustrative harbour chart with an office marker. */
 export function HarbourInset({ className = 'w-full h-auto' }: { className?: string }) {
   return (
     <svg viewBox="0 0 320 156" className={className} aria-hidden="true" fill="none">
@@ -149,7 +149,7 @@ export function HarbourInset({ className = 'w-full h-auto' }: { className?: stri
         <line x1="2" y1="54" x2="318" y2="54" />
         <line x1="2" y1="106" x2="318" y2="106" />
       </g>
-      {/* Portland waterfront shoreline & wharves */}
+      {/* Waterfront shoreline & wharves */}
       <path
         d="M2 2 H318 V54 L268 58 L262 84 L244 82 L248 56 L194 60 L184 102 L160 100 L168 62 L116 66 L110 92 L92 90 L98 64 L44 68 L2 62 Z"
         fill="var(--paper)"
@@ -157,9 +157,9 @@ export function HarbourInset({ className = 'w-full h-auto' }: { className?: stri
         strokeWidth="1.5"
         strokeLinejoin="round"
       />
-      {/* Commercial Street line */}
+      {/* Waterfront street */}
       <path d="M2 38 Q160 44 318 32" stroke="var(--ink)" strokeWidth="2" opacity="0.7" />
-      {/* Custom House Wharf beacon marker */}
+      {/* Wharf beacon marker */}
       <circle cx="172" cy="82" r="10" fill="var(--beam)" opacity="0.55" />
       <circle cx="172" cy="82" r="4.5" fill="var(--primary)" stroke="var(--ink)" strokeWidth="1.5" />
       {/* Dotted ferry/harbour channel */}
